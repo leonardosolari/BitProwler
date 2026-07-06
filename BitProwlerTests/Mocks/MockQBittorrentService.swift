@@ -9,7 +9,7 @@ final class MockQBittorrentService: QBittorrentAPIService {
     
     var lastAddedTorrentSource: TorrentSource?
     var lastAddedSavePath: String?
-    var lastAction: TorrentActionsViewModel.TorrentAction?
+    var lastAction: TorrentAction?
     var lastActionHash: String?
     
     func getTorrents(on server: QBittorrentServer, filter: String?, sort: String?) async throws -> [QBittorrentTorrent] {
@@ -35,7 +35,7 @@ final class MockQBittorrentService: QBittorrentAPIService {
         lastAddedSavePath = savePath
     }
     
-    func performAction(_ action: TorrentActionsViewModel.TorrentAction, for torrent: QBittorrentTorrent, on server: QBittorrentServer, location: String?, deleteFiles: Bool, forceStart: Bool?) async throws {
+    func performAction(_ action: TorrentAction, for torrent: QBittorrentTorrent, on server: QBittorrentServer, location: String?, deleteFiles: Bool, forceStart: Bool?) async throws {
         if let error = errorToThrow {
             throw error
         }

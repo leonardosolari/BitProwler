@@ -70,7 +70,7 @@ class QBittorrentService: BaseNetworkService, QBittorrentAPIService {
         _ = try await performQBittorrentRequest(request, on: server)
     }
     
-    func performAction(_ action: TorrentActionsViewModel.TorrentAction, for torrent: QBittorrentTorrent, on server: QBittorrentServer, location: String?, deleteFiles: Bool, forceStart: Bool?) async throws {
+    func performAction(_ action: TorrentAction, for torrent: QBittorrentTorrent, on server: QBittorrentServer, location: String?, deleteFiles: Bool, forceStart: Bool?) async throws {
         let path: String
         var bodyParams: [String: String] = ["hashes": torrent.hash]
         

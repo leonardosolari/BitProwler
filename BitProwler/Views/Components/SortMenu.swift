@@ -1,10 +1,5 @@
 import SwiftUI
 
-protocol SortOptionable: RawRepresentable, CaseIterable, Identifiable, Hashable where RawValue == String {
-    var systemImage: String { get }
-    var localizedLabel: Text { get }
-}
-
 struct SortMenu<T: SortOptionable>: View {
     @Binding var activeSortOption: T
     let title: String
@@ -14,7 +9,7 @@ struct SortMenu<T: SortOptionable>: View {
             Picker(title, selection: $activeSortOption) {
                 ForEach(Array(T.allCases), id: \.self) { option in
                     Label {
-                        option.localizedLabel
+                        Text(LocalizedStringKey(option.rawValue))
                     } icon: {
                         Image(systemName: option.systemImage)
                     }
@@ -24,7 +19,7 @@ struct SortMenu<T: SortOptionable>: View {
             }
         } label: {
             Label {
-                activeSortOption.localizedLabel
+                Text(LocalizedStringKey(activeSortOption.rawValue))
             } icon: {
                 Image(systemName: activeSortOption.systemImage)
             }

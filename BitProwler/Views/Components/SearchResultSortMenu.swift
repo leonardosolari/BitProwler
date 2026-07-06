@@ -10,7 +10,7 @@ struct SearchResultSortMenu: View {
                     viewModel.selectSortOption(option)
                 }) {
                     Label {
-                        option.localizedLabel
+                        Text(LocalizedStringKey(option.rawValue))
                     } icon: {
                         if viewModel.activeSortDescriptor.option == option {
                             Image(systemName: viewModel.activeSortDescriptor.direction.systemImage)
@@ -22,7 +22,7 @@ struct SearchResultSortMenu: View {
         } label: {
             HStack(spacing: 4) {
                 Image(systemName: viewModel.activeSortDescriptor.option.systemImage)
-                viewModel.activeSortDescriptor.option.localizedLabel
+                Text(LocalizedStringKey(viewModel.activeSortDescriptor.option.rawValue))
                 Image(systemName: viewModel.activeSortDescriptor.direction.systemImage)
                     .font(.caption.bold())
             }
@@ -33,5 +33,16 @@ struct SearchResultSortMenu: View {
             .cornerRadius(8)
         }
         .accessibilityIdentifier("sort_menu_button")
+    }
+}
+
+private extension SortDirection {
+    var systemImage: String {
+        switch self {
+        case .ascending:
+            return "chevron.up"
+        case .descending:
+            return "chevron.down"
+        }
     }
 }

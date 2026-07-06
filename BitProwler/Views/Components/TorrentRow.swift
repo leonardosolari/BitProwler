@@ -65,7 +65,7 @@ struct StatusBadge: View {
     let state: String
     
     var body: some View {
-        Text(TorrentState(from: state).displayName)
+        Text(LocalizedStringKey(TorrentState(from: state).displayName))
             .font(.caption)
             .fontWeight(.medium)
             .padding(.horizontal, 8)

@@ -1,5 +1,5 @@
 import Foundation
-import SwiftUI
+import Combine
 
 @MainActor
 class TorrentActionsViewModel: ObservableObject {
@@ -45,13 +45,5 @@ class TorrentActionsViewModel: ObservableObject {
     private func handleError(_ error: Error) {
         self.errorMessage = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
         self.showError = true
-    }
-    
-    enum TorrentAction {
-        case togglePauseResume
-        case delete
-        case move
-        case forceStart
-        case recheck
     }
 }

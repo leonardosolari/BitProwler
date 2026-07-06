@@ -1,5 +1,4 @@
 import Foundation
-import SwiftUI
 
 enum TorrentState: String {
     case downloading = "downloading"
@@ -39,7 +38,7 @@ enum TorrentState: String {
         self == .forcedDL || self == .forcedUP
     }
     
-    var displayName: LocalizedStringKey {
+    var displayName: String {
         switch self {
         case .downloading: return "Downloading"
         case .uploading: return "Uploading"

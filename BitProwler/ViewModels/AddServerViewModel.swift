@@ -1,5 +1,5 @@
 import Foundation
-import SwiftUI
+import Combine
 
 @MainActor
 class AddServerViewModel<T: Server>: ObservableObject {

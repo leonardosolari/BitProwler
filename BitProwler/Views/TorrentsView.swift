@@ -4,7 +4,10 @@ struct TorrentsView: View {
     @EnvironmentObject private var container: AppContainer
 
     var body: some View {
-        TorrentsContentView(apiService: container.qbittorrentService)
+        TorrentsContentView(
+            apiService: container.qbittorrentService,
+            userDefaults: container.userDefaults
+        )
     }
 }
 
@@ -15,8 +18,11 @@ fileprivate struct TorrentsContentView: View {
     @State private var showingAddTorrent = false
     @State private var addTorrentViewModel: AddTorrentViewModel?
     
-    init(apiService: QBittorrentAPIService) {
-        _viewModel = StateObject(wrappedValue: TorrentsViewModel(apiService: apiService))
+    init(apiService: QBittorrentAPIService, userDefaults: UserDefaults = .standard) {
+        _viewModel = StateObject(wrappedValue: TorrentsViewModel(
+            apiService: apiService,
+            userDefaults: userDefaults
+        ))
     }
     
     var body: some View {

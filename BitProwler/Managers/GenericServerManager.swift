@@ -1,5 +1,5 @@
 import Foundation
-import SwiftUI
+import Combine
 
 final class GenericServerManager<T: Server>: ObservableObject {
     @Published var servers: [T] {
@@ -98,7 +98,9 @@ final class GenericServerManager<T: Server>: ObservableObject {
     
     func deleteServer(at offsets: IndexSet) {
         let serversToDelete = offsets.map { servers[$0] }
-        servers.remove(atOffsets: offsets)
+        for index in offsets.sorted(by: >) {
+            servers.remove(at: index)
+        }
         
         for server in serversToDelete {
             do {

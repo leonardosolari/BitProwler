@@ -7,7 +7,8 @@ struct SearchViewContainer: View {
         SearchView(
             prowlarrManager: container.prowlarrManager,
             searchHistoryManager: container.searchHistoryManager,
-            apiService: container.prowlarrService
+            apiService: container.prowlarrService,
+            userDefaults: container.userDefaults
         )
     }
 }
@@ -28,13 +29,19 @@ struct SearchView: View {
         return filterViewModel.filterResults(viewModel.searchResults)
     }
     
-    init(prowlarrManager: GenericServerManager<ProwlarrServer>, searchHistoryManager: SearchHistoryManager, apiService: ProwlarrAPIService) {
+    init(
+        prowlarrManager: GenericServerManager<ProwlarrServer>,
+        searchHistoryManager: SearchHistoryManager,
+        apiService: ProwlarrAPIService,
+        userDefaults: UserDefaults = .standard
+    ) {
         self.prowlarrManager = prowlarrManager
         self.searchHistoryManager = searchHistoryManager
         _viewModel = StateObject(wrappedValue: SearchViewModel(
             apiService: apiService,
             prowlarrManager: prowlarrManager,
-            searchHistoryManager: searchHistoryManager
+            searchHistoryManager: searchHistoryManager,
+            userDefaults: userDefaults
         ))
     }
     

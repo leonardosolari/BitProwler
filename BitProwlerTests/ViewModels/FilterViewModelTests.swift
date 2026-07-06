@@ -4,7 +4,6 @@ import Foundation
 
 struct FilterViewModelTests {
     
-    private let userDefaultsSuiteName = "FilterViewModelTests"
     private let sampleResults: [TorrentResult]
     
     init() {
@@ -16,8 +15,9 @@ struct FilterViewModelTests {
     }
 
     private func createCleanViewModel() -> FilterViewModel {
-        let defaults = UserDefaults(suiteName: userDefaultsSuiteName)!
-        defaults.removePersistentDomain(forName: userDefaultsSuiteName)
+        let suiteName = "FilterViewModelTests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suiteName)!
+        defaults.removePersistentDomain(forName: suiteName)
         return FilterViewModel(userDefaults: defaults)
     }
     

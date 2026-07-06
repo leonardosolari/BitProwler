@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 
 @MainActor
 class SearchViewModel: ObservableObject {
@@ -27,18 +28,21 @@ class SearchViewModel: ObservableObject {
     let searchHistoryManager: SearchHistoryManager
     
     private var originalResults: [TorrentResult] = []
+    private let userDefaults: UserDefaults
     private let sortDescriptorKey = "searchViewSortDescriptor"
     
     init(
         apiService: ProwlarrAPIService,
         prowlarrManager: GenericServerManager<ProwlarrServer>,
-        searchHistoryManager: SearchHistoryManager
+        searchHistoryManager: SearchHistoryManager,
+        userDefaults: UserDefaults = .standard
     ) {
         self.apiService = apiService
         self.prowlarrManager = prowlarrManager
         self.searchHistoryManager = searchHistoryManager
+        self.userDefaults = userDefaults
         
-        if let data = UserDefaults.standard.data(forKey: sortDescriptorKey),
+        if let data = userDefaults.data(forKey: sortDescriptorKey),
            let decodedDescriptor = try? JSONDecoder().decode(SortDescriptor<SortOption>.self, from: data) {
             self.activeSortDescriptor = decodedDescriptor
         } else {
@@ -131,7 +135,7 @@ class SearchViewModel: ObservableObject {
     
     private func saveSortDescriptor() {
         if let data = try? JSONEncoder().encode(activeSortDescriptor) {
-            UserDefaults.standard.set(data, forKey: sortDescriptorKey)
+            userDefaults.set(data, forKey: sortDescriptorKey)
         }
     }
 }

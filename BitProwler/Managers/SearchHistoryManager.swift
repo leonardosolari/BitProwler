@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 
 final class SearchHistoryManager: ObservableObject {
     @Published private(set) var searches: [String] = []

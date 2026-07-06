@@ -112,7 +112,7 @@ class StubQBittorrentService: QBittorrentAPIService {
         }
     }
     
-    func performAction(_ action: TorrentActionsViewModel.TorrentAction, for torrent: QBittorrentTorrent, on server: QBittorrentServer, location: String?, deleteFiles: Bool, forceStart: Bool?) async throws {
+    func performAction(_ action: TorrentAction, for torrent: QBittorrentTorrent, on server: QBittorrentServer, location: String?, deleteFiles: Bool, forceStart: Bool?) async throws {
         guard actionShouldSucceed, let index = torrents.firstIndex(where: { $0.hash == torrent.hash }) else {
             if !actionShouldSucceed { throw AppError.unknownError }
             return

@@ -1,5 +1,4 @@
 import Foundation
-import SwiftUI
 
 enum SortOption: String, CaseIterable, Identifiable, SortOptionable, Codable {
     case `default` = "Default"
@@ -19,19 +18,6 @@ enum SortOption: String, CaseIterable, Identifiable, SortOptionable, Codable {
             return "tray.full.fill"
         case .recent:
             return "calendar"
-        }
-    }
-    
-    var localizedLabel: Text {
-        switch self {
-        case .default:
-            return Text("Default")
-        case .seeders:
-            return Text("Seeders")
-        case .size:
-            return Text("Size")
-        case .recent:
-            return Text("Most Recent")
         }
     }
 }

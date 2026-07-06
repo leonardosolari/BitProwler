@@ -1,6 +1,5 @@
 import Foundation
-import SwiftUI
-import UniformTypeIdentifiers
+import Combine
 
 @MainActor
 class AddTorrentViewModel: ObservableObject {
@@ -105,9 +104,4 @@ class AddTorrentViewModel: ObservableObject {
         self.errorMessage = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
         self.showError = true
     }
-}
-
-enum TorrentSource {
-    case url(String)
-    case file(data: Data, filename: String)
 }

@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 
 final class FilterViewModel: ObservableObject {
     @Published var filters: [TorrentFilter] {
@@ -49,7 +50,9 @@ final class FilterViewModel: ObservableObject {
     }
     
     func deleteFilter(at offsets: IndexSet) {
-        filters.remove(atOffsets: offsets)
+        for index in offsets.sorted(by: >) {
+            filters.remove(at: index)
+        }
     }
     
     func toggleFilter(_ filter: TorrentFilter) {
