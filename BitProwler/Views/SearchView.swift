@@ -137,8 +137,8 @@ struct SearchView: View {
                 description: Text("Enter a term and press Search")
             )
         } else {
-            List(finalResults) { result in
-                TorrentResultRow(result: result)
+            List(Array(finalResults.enumerated()), id: \.offset) { item in
+                TorrentResultRow(result: item.element)
             }
             .listStyle(.plain)
             .accessibilityIdentifier("search_results_list")

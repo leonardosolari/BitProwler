@@ -1,0 +1,50 @@
+[
+    {
+        "guid": "shared-release-guid",
+        "title": "Ubuntu Release A",
+        "size": 1000000000,
+        "seeders": 120,
+        "leechers": 10,
+        "downloadUrl": "https://example.com/download/a.torrent",
+        "magnetUrl": null,
+        "infoUrl": "https://example.com/releases/a",
+        "indexer": "LinuxTracker",
+        "publishDate": "2025-08-01T10:00:00Z"
+    },
+    {
+        "guid": "shared-release-guid",
+        "title": "Ubuntu Release B",
+        "size": 2000000000,
+        "seeders": 110,
+        "leechers": 12,
+        "downloadUrl": "https://example.com/download/b.torrent",
+        "magnetUrl": null,
+        "infoUrl": "https://example.com/releases/b",
+        "indexer": "LinuxTracker",
+        "publishDate": "2025-08-02T10:00:00Z"
+    },
+    {
+        "guid": "shared-release-guid",
+        "title": "Ubuntu Release C",
+        "size": 3000000000,
+        "seeders": 100,
+        "leechers": 14,
+        "downloadUrl": "https://example.com/download/c.torrent",
+        "magnetUrl": null,
+        "infoUrl": "https://example.com/releases/c",
+        "indexer": "LinuxTracker",
+        "publishDate": "2025-08-03T10:00:00Z"
+    },
+    {
+        "guid": "other-release-guid",
+        "title": "Debian Release",
+        "size": 1500000000,
+        "seeders": 90,
+        "leechers": 8,
+        "downloadUrl": "https://example.com/download/debian.torrent",
+        "magnetUrl": null,
+        "infoUrl": "https://example.com/releases/debian",
+        "indexer": "DebianCDs",
+        "publishDate": "2025-08-04T10:00:00Z"
+    }
+]

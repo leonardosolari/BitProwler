@@ -100,4 +100,43 @@ final class SearchSortAndFilterUITests: BitProwlerUITestsBase {
         expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "count == 6"), object: finalCellsQuery)
         wait(for: [expectation], timeout: 5)
     }
+    
+    func testSearchResultsWithDuplicateGuidsRemainVisibleWhenFilteringByIndexer() throws {
+        launch(scenario: .searchSuccessWithResults, servers: .all, mockDataFile: "search-duplicate-guid")
+        
+        let searchField = app.textFields["search_field"]
+        XCTAssertTrue(searchField.waitForExistence(timeout: 5))
+        
+        searchField.tap()
+        searchField.typeText("Ubuntu")
+        app.buttons["search_button"].tap()
+        
+        let loadingIndicator = app.staticTexts["Searching..."]
+        XCTAssertTrue(loadingIndicator.waitForExistence(timeout: 5))
+        XCTAssertTrue(loadingIndicator.waitForNonExistence(timeout: 10))
+        
+        let resultsList = app.descendants(matching: .any).matching(identifier: "search_results_list").firstMatch
+        XCTAssertTrue(resultsList.waitForExistence(timeout: 5))
+        
+        let initialCellsQuery = resultsList.cells
+        var expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "count == 4"), object: initialCellsQuery)
+        wait(for: [expectation], timeout: 5)
+        
+        let indexerMenuButton = app.buttons["indexer_filter_menu_button"]
+        XCTAssertTrue(indexerMenuButton.exists)
+        indexerMenuButton.tap()
+        
+        let linuxTrackerFilter = app.buttons["indexer_filter_option_LinuxTracker"]
+        XCTAssertTrue(linuxTrackerFilter.waitForExistence(timeout: 2))
+        linuxTrackerFilter.tap()
+        
+        let filteredCellsQuery = resultsList.cells
+        expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "count == 3"), object: filteredCellsQuery)
+        wait(for: [expectation], timeout: 5)
+        
+        XCTAssertTrue(app.staticTexts["Ubuntu Release A"].exists)
+        XCTAssertTrue(app.staticTexts["Ubuntu Release B"].exists)
+        XCTAssertTrue(app.staticTexts["Ubuntu Release C"].exists)
+        XCTAssertFalse(app.staticTexts["Debian Release"].exists)
+    }
 }
