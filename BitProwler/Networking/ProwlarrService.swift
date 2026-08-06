@@ -7,8 +7,29 @@ class ProwlarrService: BaseNetworkService, ProwlarrAPIService {
         super.init(urlSession: urlSession)
     }
     
-    func search(query: String, on server: ProwlarrServer) async throws -> [TorrentResult] {
-        let indexers = try await fetchSearchableIndexers(on: server)
+    func fetchIndexers(on server: ProwlarrServer) async throws -> [ProwlarrIndexer] {
+        let url = try buildURL(from: server.url, path: "api/v1/indexer")
+        
+        var request = URLRequest(url: url)
+        request.setValue(server.apiKey, forHTTPHeaderField: "X-Api-Key")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        
+        let (data, _) = try await performRequest(request)
+        
+        do {
+            let indexers = try JSONDecoder().decode([ProwlarrIndexer].self, from: data)
+            return indexers.filter(\.isSearchable)
+        } catch {
+            throw AppError.decodingError(underlyingError: error)
+        }
+    }
+    
+    func search(query: String, on server: ProwlarrServer, selectedIndexerIDs: Set<Int>?) async throws -> [TorrentResult] {
+        let searchableIndexers = try await fetchIndexers(on: server)
+        let indexers = selectedIndexerIDs.map { selectedIDs in
+            searchableIndexers.filter { selectedIDs.contains($0.id) }
+        } ?? searchableIndexers
+        
         guard !indexers.isEmpty else { return [] }
         
         var allResults: [TorrentResult] = []
@@ -30,23 +51,6 @@ class ProwlarrService: BaseNetworkService, ProwlarrAPIService {
         }
         
         return allResults
-    }
-    
-    private func fetchSearchableIndexers(on server: ProwlarrServer) async throws -> [ProwlarrIndexer] {
-        let url = try buildURL(from: server.url, path: "api/v1/indexer")
-        
-        var request = URLRequest(url: url)
-        request.setValue(server.apiKey, forHTTPHeaderField: "X-Api-Key")
-        request.setValue("application/json", forHTTPHeaderField: "Accept")
-        
-        let (data, _) = try await performRequest(request)
-        
-        do {
-            let indexers = try JSONDecoder().decode([ProwlarrIndexer].self, from: data)
-            return indexers.filter { $0.enable && $0.supportsSearch }
-        } catch {
-            throw AppError.decodingError(underlyingError: error)
-        }
     }
     
     private func searchAllPages(query: String, on server: ProwlarrServer, indexer: ProwlarrIndexer) async throws -> [TorrentResult] {
@@ -112,31 +116,5 @@ class ProwlarrService: BaseNetworkService, ProwlarrAPIService {
         } catch {
             return false
         }
-    }
-}
-
-private struct ProwlarrIndexer: Decodable {
-    let id: Int
-    let name: String
-    let enable: Bool
-    let supportsSearch: Bool
-    let supportsPagination: Bool
-    
-    enum CodingKeys: String, CodingKey {
-        case id
-        case name
-        case enable
-        case supportsSearch
-        case supportsPagination
-    }
-    
-    init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        
-        id = try container.decode(Int.self, forKey: .id)
-        name = (try? container.decode(String.self, forKey: .name)) ?? "\(id)"
-        enable = (try? container.decode(Bool.self, forKey: .enable)) ?? true
-        supportsSearch = (try? container.decode(Bool.self, forKey: .supportsSearch)) ?? true
-        supportsPagination = (try? container.decode(Bool.self, forKey: .supportsPagination)) ?? true
     }
 }

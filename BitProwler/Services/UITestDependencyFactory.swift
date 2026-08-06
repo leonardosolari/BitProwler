@@ -69,12 +69,15 @@ enum UITestDependencyFactory {
                 fatalError("-mockDataFile launch argument is required for this scenario.")
             }
             let results: [TorrentResult] = MockDataLoader.load(mockDataFile)
+            prowlarrStub.availableIndexers = indexers(from: results)
             prowlarrStub.searchResult = .success(results)
             
         case .searchWithNoResults:
+            prowlarrStub.availableIndexers = defaultSearchIndexers()
             prowlarrStub.searchResult = .success([])
             
         case .searchError:
+            prowlarrStub.availableIndexers = defaultSearchIndexers()
             prowlarrStub.searchResult = .failure(.networkError(underlyingError: URLError(.notConnectedToInternet)))
             
         case .torrentsSuccess:
@@ -98,6 +101,7 @@ enum UITestDependencyFactory {
                 fatalError("-mockDataFile launch argument is required for this scenario.")
             }
             let payload: SearchAndAddMockPayload = MockDataLoader.load(mockDataFile)
+            prowlarrStub.availableIndexers = indexers(from: payload.searchResults)
             prowlarrStub.searchResult = .success(payload.searchResults)
             
             if let torrentUrl = payload.searchResults.first?.primaryDownloadLink {
@@ -115,6 +119,23 @@ enum UITestDependencyFactory {
         }
         
         return (prowlarrStub, qbittorrentStub)
+    }
+    
+    private static func indexers(from results: [TorrentResult]) -> [ProwlarrIndexer] {
+        Array(Set(results.map(\.indexer)))
+            .sorted { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending }
+            .enumerated()
+            .map { offset, name in
+                ProwlarrIndexer(id: offset + 1, name: name, supportsPagination: false)
+            }
+    }
+    
+    private static func defaultSearchIndexers() -> [ProwlarrIndexer] {
+        [
+            ProwlarrIndexer(id: 1, name: "LinuxTracker", supportsPagination: false),
+            ProwlarrIndexer(id: 2, name: "DebianCDs", supportsPagination: false),
+            ProwlarrIndexer(id: 3, name: "FedoraTorrents", supportsPagination: false)
+        ]
     }
 }
 #endif

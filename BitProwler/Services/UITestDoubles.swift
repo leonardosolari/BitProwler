@@ -21,12 +21,27 @@ final class StubKeychain: KeychainProtocol {
 }
 
 class StubProwlarrService: ProwlarrAPIService {
+    var availableIndexers: [ProwlarrIndexer] = []
     var searchResult: Result<[TorrentResult], AppError> = .success([])
     var connectionResult = true
     
-    func search(query: String, on server: ProwlarrServer) async throws -> [TorrentResult] {
+    func fetchIndexers(on server: ProwlarrServer) async throws -> [ProwlarrIndexer] {
+        availableIndexers
+    }
+    
+    func search(query: String, on server: ProwlarrServer, selectedIndexerIDs: Set<Int>?) async throws -> [TorrentResult] {
         try await Task.sleep(nanoseconds: 3_500_000_000)
-        return try searchResult.get()
+        let results = try searchResult.get()
+        
+        guard let selectedIndexerIDs, !availableIndexers.isEmpty else {
+            return results
+        }
+        
+        let selectedIndexerNames = Set(availableIndexers
+            .filter { selectedIndexerIDs.contains($0.id) }
+            .map(\.name))
+        
+        return results.filter { selectedIndexerNames.contains($0.indexer) }
     }
     
     func testConnection(to server: ProwlarrServer) async -> Bool {

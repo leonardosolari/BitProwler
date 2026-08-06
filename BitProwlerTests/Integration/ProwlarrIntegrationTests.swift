@@ -169,6 +169,73 @@ struct ProwlarrIntegrationTests {
         #expect(requestedIndexerIds == ["1", "2"])
     }
     
+    @Test func searchQueriesOnlySelectedIndexers() async throws {
+        let indexersResponse = """
+        [
+            {
+                "id": 1,
+                "name": "BitMagnet",
+                "enable": true,
+                "supportsSearch": true,
+                "supportsPagination": false
+            },
+            {
+                "id": 2,
+                "name": "TheRARBG",
+                "enable": true,
+                "supportsSearch": true,
+                "supportsPagination": false
+            }
+        ]
+        """.data(using: .utf8)!
+        
+        let selectedIndexerResponse = """
+        [
+            {
+                "guid": "selected-guid",
+                "title": "Selected Result",
+                "size": 1000,
+                "seeders": 15,
+                "leechers": 2,
+                "indexer": "TheRARBG",
+                "publishDate": "2025-01-01T12:00:00Z"
+            }
+        ]
+        """.data(using: .utf8)!
+        
+        var requestedIndexerIds: [String] = []
+        
+        ProwlarrMockURLProtocol.requestHandler = { request in
+            guard let url = request.url else {
+                throw URLError(.badURL)
+            }
+            
+            let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil)!
+            
+            if url.path.contains("/api/v1/indexer") {
+                return (response, indexersResponse)
+            }
+            
+            guard url.path.contains("/api/v1/search") else {
+                throw URLError(.badURL)
+            }
+            
+            let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
+            let indexerId = components?.queryItems?.first(where: { $0.name == "indexerIds" })?.value
+            requestedIndexerIds.append(indexerId ?? "")
+            
+            #expect(indexerId == "2")
+            return (response, selectedIndexerResponse)
+        }
+        
+        let server = ProwlarrServer(name: "Test", url: "http://prowlarr.local", apiKey: "key")
+        let results = try await prowlarrService.search(query: "Disclosure day", on: server, selectedIndexerIDs: [2])
+        
+        #expect(results.count == 1)
+        #expect(results.first?.indexer == "TheRARBG")
+        #expect(requestedIndexerIds == ["2"])
+    }
+    
     @Test func serverError() async {
         let indexersResponse = """
         [
