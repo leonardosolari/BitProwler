@@ -110,7 +110,6 @@
 				594AA99C2CF6621F00A8451F /* Sources */,
 				594AA99D2CF6621F00A8451F /* Frameworks */,
 				594AA99E2CF6621F00A8451F /* Resources */,
-				598081262E3408FB006945D9 /* Increment Build Number */,
 			);
 			buildRules = (
 			);
@@ -246,27 +245,6 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
-/* Begin PBXShellScriptBuildPhase section */
-		598081262E3408FB006945D9 /* Increment Build Number */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Increment Build Number";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# Imposta il percorso corretto per gli strumenti a riga di comando\nexport PATH=\"/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:$PATH\"\n\n# Abilita il debug per vedere i comandi eseguiti\nset -x\n\n# Vai alla directory del progetto\ncd \"${PROJECT_DIR}\"\n\n# Incrementa il numero di build usando agvtool\n# Questo è il metodo raccomandato da Apple e più robusto\nagvtool next-version -all\n\n# Disabilita il debug\nset +x\n";
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		594AA99C2CF6621F00A8451F /* Sources */ = {
