@@ -21,6 +21,19 @@ final class TorrentFileSelectionUITests: BitProwlerUITestsBase {
         
         let filesSheet = app.navigationBars["Torrent Files"]
         XCTAssertTrue(filesSheet.waitForExistence(timeout: 5), "The file list sheet did not appear.")
+
+        let detailsButton = app.buttons["file_details_file-0"]
+        XCTAssertTrue(detailsButton.waitForExistence(timeout: 5))
+        detailsButton.tap()
+
+        let details = app.navigationBars["File Details"]
+        XCTAssertTrue(details.waitForExistence(timeout: 5))
+        let fullName = "Big Buck Bunny - Behind the scenes - The making of the animated short film - Extended edition.mkv"
+        XCTAssertTrue(app.staticTexts[fullName].exists)
+        let availability = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "75%"))
+        XCTAssertTrue(availability.firstMatch.exists)
+        details.buttons["Close"].tap()
+        XCTAssertTrue(details.waitForNonExistence(timeout: 5))
         
         let mkvToggleButton = app.descendants(matching: .any).matchingByIdentifier("file_toggle_file-0").firstMatch
         let posterToggleButton = app.descendants(matching: .any).matchingByIdentifier("file_toggle_file-3").firstMatch

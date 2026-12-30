@@ -1,10 +1,13 @@
 [
     {
         "index": 0,
-        "name": "Big Buck Bunny.mkv",
+        "name": "Big Buck Bunny - Behind the scenes - The making of the animated short film - Extended edition.mkv",
         "size": 950000000,
         "progress": 1.0,
-        "priority": 1
+        "priority": 1,
+        "availability": 0.75,
+        "is_seed": true,
+        "piece_range": [0, 1234]
     },
     {
         "index": 1,
